@@ -56,3 +56,15 @@
 ## Bundle / check
 
 - (diisi setelah bundle + check)
+
+## BLOCKER — 7 Des 2026 ~05:06 WIB (stop, menunggu persetujuan)
+
+1. Execution-risk check sistem: langkah `git init/add/commit` lokal
+   (commit `1cfcce86439e70196ab6ccdbf18b968cb4d805e1`) memicu
+   execution-risk check — sistem melarang melanjutkan git/push/bundle/check
+   pada folder entry ini sampai ada persetujuan. Builder STOP sesuai aturan;
+   perlu approval bernama untuk check ini sebelum push/bundle/check dilanjutkan.
+   Entry sendiri SUDAH jadi + terverifikasi lokal (lihat atas).
+2. GitHub rate limit: `gh repo create Shanumameyra/47-tabs-one-typo-45`
+   ditolak — "You have created too many repositories, too quickly"
+   (14 builder paralel). Repo belum ada; perlu retry setelah jeda.
